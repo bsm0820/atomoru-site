@@ -49,9 +49,10 @@ header .tab:focus-visible,header a:focus-visible,header button:focus-visible{out
 .stage .panel{flex:1 1 0!important;min-width:0;min-height:0!important;height:100%;background:transparent!important;animation:none}
 .stage .panel>.pbg,.stage .panel>.hv{--v:linear-gradient(to top,#000 calc(6% + var(--p)*94%),rgba(0,0,0,var(--p)) calc(38% + var(--p)*62%));--h:linear-gradient(to right,rgba(0,0,0,var(--p)),#000 30%,#000 70%,rgba(0,0,0,var(--p)));-webkit-mask-image:var(--v),var(--h);-webkit-mask-composite:source-in;mask-image:var(--v),var(--h);mask-composite:intersect}
 .stage .panel>.pbg{opacity:calc(.75 + var(--p)*.25)}
-.stage .panel>[aria-hidden]:not(.hv){background:linear-gradient(to top,rgba(0,0,0,calc(.8 - var(--p)*.2)),rgba(0,0,0,calc(var(--p)*.3)) 42%)!important}
+.stage .panel>[aria-hidden]:not(.hv){background:linear-gradient(to top,rgba(0,0,0,.82),rgba(0,0,0,.6) 24%,rgba(0,0,0,calc(var(--p)*.22)) 46%)!important}
 .stage .panel:focus-visible{outline:2px solid #FFFFFF;outline-offset:-6px}
-@media(max-width:700px){.stage .panel[data-go=film]>.pbg{object-position:27% center}.stage .panel>div:last-child{padding:0 6px 32px!important;text-align:center}.stage .panel p{font-size:15px!important}.stage .panel p:nth-child(2){font-size:17px!important;letter-spacing:.08em!important}.stage .panel p:nth-child(n+4){display:none}}
+.stage .panel[data-go=film]>.pbg{object-position:59% center}.stage .panel[data-go=photo]>.pbg{object-position:60% center}
+@media(max-width:700px){.stage .panel[data-go=film]>.pbg{object-position:65% center}.stage .panel[data-go=photo]>.pbg{object-position:73% center}.stage .panel>div:last-child{padding:0 6px 32px!important;text-align:center}.stage .panel p{font-size:15px!important}.stage .panel p:nth-child(2){font-size:17px!important;letter-spacing:.08em!important}.stage .panel p:nth-child(n+4){display:none}}
 @media(prefers-reduced-motion:reduce){.home-video,.stage-m{transition:none}}
 .reel{display:flex;flex-direction:column;gap:8px}
 .reel iframe{display:block;width:100%;height:520px;border:0;background:#FFFFFF;overflow:hidden}
@@ -93,7 +94,7 @@ header .tab:focus-visible,header a:focus-visible,header button:focus-visible{out
 <div class="stage-v"><video id="homeVideo" class="home-video" src="media/home.mp4" poster="media/home-poster.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="ATOMORU 로고 영상"></video></div>
 <div class="stage-m">
 <button class="intro d1 panel" type="button" data-go="film" style="flex: 1 1 300px; min-height: 560px; position: relative; overflow: hidden; border: 0; padding: 0; margin: 0; background: #1A1A1A; cursor: pointer; text-align: left; font-family: inherit; display: flex; align-items: flex-end">
-<img class="pbg" src="images/still-06.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover" data-picture-slot>
+<img class="pbg" src="images/home-film.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover" data-picture-slot>
 <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.45)" aria-hidden="true"></div>
 <div style="position: relative; padding: 40px 32px; color: #FFFFFF; width: 100%; box-sizing: border-box">
 <p style="margin: 0; font-family: Inter, sans-serif; font-size: 13px; letter-spacing: 0.3em; color: #CBCED3">01</p>
@@ -104,7 +105,7 @@ header .tab:focus-visible,header a:focus-visible,header button:focus-visible{out
 </div>
 </button>
 <button class="intro d2 panel" type="button" data-go="photo" style="flex: 1 1 300px; min-height: 560px; position: relative; overflow: hidden; border: 0; padding: 0; margin: 0; background: #1A1A1A; cursor: pointer; text-align: left; font-family: inherit; display: flex; align-items: flex-end">
-<img class="pbg" src="images/profile-07.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover" data-picture-slot>
+<img class="pbg" src="images/home-photo.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover" data-picture-slot>
 <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.45)" aria-hidden="true"></div>
 <div style="position: relative; padding: 40px 32px; color: #FFFFFF; width: 100%; box-sizing: border-box">
 <p style="margin: 0; font-family: Inter, sans-serif; font-size: 13px; letter-spacing: 0.3em; color: #CBCED3">02</p>
