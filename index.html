@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ATOMORU — 사진 · 영상 · 공간</title>
+<title>ATOMORU — 영상 · 사진 · 공간</title>
 <meta name="description" content="ATOMORU(아토모루) — 촬영감독 백승민의 사진·영상·공간 콘텐츠 스튜디오. 인물·비즈니스 프로필, 웹드라마·기업·공공기관 영상, 유튜브·뮤지션 콘텐츠, 펜션·카페 공간 촬영과 360° 가상 투어.">
-<meta property="og:title" content="ATOMORU — 사진 · 영상 · 공간">
+<meta property="og:title" content="ATOMORU — 영상 · 사진 · 공간">
 <meta property="og:description" content="ATOMORU(아토모루) — 촬영감독 백승민의 사진·영상·공간 콘텐츠 스튜디오. 인물·비즈니스 프로필, 웹드라마·기업·공공기관 영상, 유튜브·뮤지션 콘텐츠, 펜션·카페 공간 촬영과 360° 가상 투어.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -794,7 +794,7 @@ function show(tab,scroll){
   document.getElementById('subName').textContent=subs[tab];
   document.getElementById('contactTitle').textContent=titles[tab];
   
-  document.title=tab==='home'?'ATOMORU — 사진 · 영상 · 공간':'ATOMORU '+subs[tab];
+  document.title=tab==='home'?'ATOMORU — 영상 · 사진 · 공간':'ATOMORU '+subs[tab];
   if(scroll) window.scrollTo({top:0,behavior:'smooth'});
   requestAnimationFrame(()=>{scan();dispatchEvent(new Event('scroll'))});
 }
