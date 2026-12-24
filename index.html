@@ -32,6 +32,7 @@ header .tab:focus-visible,header a:focus-visible,header button:focus-visible{out
 .yt-play{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;background:#000;border-radius:12px;opacity:.85;transition:opacity .2s,transform .2s}
 .yt-play::after{content:"";position:absolute;left:27px;top:14px;border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #FFFFFF}
 .yt:hover .yt-play{opacity:1;transform:scale(1.06)}
+.svc{display:block;width:100%;aspect-ratio:21/9;object-fit:cover;object-position:center 92%;margin-bottom:24px}@media(max-width:700px){.svc{aspect-ratio:3/2}}
 .ph{display:block;width:100%;border:0;padding:0;margin:0;background:#DADDE1;cursor:zoom-in;overflow:hidden}
 .ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .ph:hover img{transform:scale(1.03)}
@@ -576,15 +577,15 @@ header .tab:focus-visible,header a:focus-visible,header button:focus-visible{out
 <a href="#contact" style="font-weight: 500">우리 공간도 상담받기 →</a>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
-<div data-picture-slot class="reveal" style="flex: 1 1 460px; aspect-ratio: 3 / 2; background: #DADDE1; color: #63676D; border-radius: 0; display: flex; align-items: center; justify-content: center; font-size: 13px">사례 1 — 펜션 객실</div>
-<div data-picture-slot class="reveal" style="flex: 1 1 460px; aspect-ratio: 3 / 2; background: #DADDE1; color: #63676D; border-radius: 0; display: flex; align-items: center; justify-content: center; font-size: 13px">사례 2 — 카페 숏폼</div>
-<div data-picture-slot class="reveal" style="flex: 1 1 460px; aspect-ratio: 3 / 2; background: #DADDE1; color: #63676D; border-radius: 0; display: flex; align-items: center; justify-content: center; font-size: 13px">사례 3 — 카페 인테리어</div>
-<div data-picture-slot class="reveal" style="flex: 1 1 460px; aspect-ratio: 3 / 2; background: #DADDE1; color: #63676D; border-radius: 0; display: flex; align-items: center; justify-content: center; font-size: 13px">사례 4 — 공간 무드 영상</div>
+<button type="button" class="ph reveal" data-group="space" data-idx="3" aria-label="카페 내부 크게 보기" style="aspect-ratio: 3 / 2; flex: 1 1 460px; width: auto; min-width: 0"><img src="images/space-04.jpg" alt="카페 내부" width="1400" height="934" loading="lazy" decoding="async"></button>
+<button type="button" class="ph reveal" data-group="space" data-idx="7" aria-label="석조 건물 외관 크게 보기" style="aspect-ratio: 3 / 2; flex: 1 1 460px; width: auto; min-width: 0"><img src="images/space-08.jpg" alt="석조 건물 외관" width="1400" height="934" loading="lazy" decoding="async"></button>
+<button type="button" class="ph reveal" data-group="space" data-idx="2" aria-label="자주색 커튼과 원목 테이블 크게 보기" style="aspect-ratio: 3 / 2; flex: 1 1 460px; width: auto; min-width: 0"><img src="images/space-03.jpg" alt="자주색 커튼과 원목 테이블" width="1400" height="934" loading="lazy" decoding="async"></button>
+<button type="button" class="ph reveal" data-group="space" data-idx="9" aria-label="햇살이 드는 실내 크게 보기" style="aspect-ratio: 3 / 2; flex: 1 1 460px; width: auto; min-width: 0"><img src="images/space-10.jpg" alt="햇살이 드는 실내" width="1400" height="934" loading="lazy" decoding="async"></button>
 </div>
 </section>
 
 <section id="space-top" style="position: relative; min-height: 640px; display: flex; align-items: flex-end; overflow: hidden; background: #000000">
-<div data-picture-slot style="position: absolute; inset: 0; background: #2A2A2A; color: #9AA0A7; display: flex; align-items: center; justify-content: center; font-size: 14px">대표 이미지 — 펜션 또는 카페 공간 사진</div>
+<img src="images/space-14.jpg" alt="" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
 <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.5)" aria-hidden="true"></div>
 <div style="position: relative; width: 100%; max-width: 1200px; margin: 0 auto; padding: 96px 24px 80px; box-sizing: border-box; color: #FFFFFF">
 <p style="margin: 0 0 16px; font-family: Orbitron, sans-serif; font-size: 12px; letter-spacing: 0.3em; font-weight: 500; color: #DADDE1">STAY · CAFE · SPACE CONTENTS</p>
@@ -618,9 +619,9 @@ header .tab:focus-visible,header a:focus-visible,header button:focus-visible{out
 <section id="space-services" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; box-sizing: border-box">
 <p class="reveal" style="margin: 0; color: #0B0B0C; font-weight: 700; font-size: 14px; letter-spacing: 0.1em">SERVICES</p>
 <h2 class="reveal" style="margin: 12px 0 40px; font-family: 'Noto Sans KR', sans-serif; letter-spacing: -0.03em; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.35">한 번의 방문, 세 가지 콘텐츠</h2>
+<img class="reveal svc" src="images/space-05.jpg" alt="창가에 긴 테이블이 놓인 카페" loading="lazy">
 <div style="display: flex; flex-wrap: wrap; gap: 24px">
 <article class="reveal" style="flex: 1 1 260px; background: #FFFFFF; border-radius: 0; overflow: hidden">
-<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; background: #DADDE1; color: #63676D; display: flex; align-items: center; justify-content: center; font-size: 13px">공간 사진 예시</div>
 <div style="padding: 24px">
 <p style="margin: 0; font-family: Inter, sans-serif; font-size: 12px; letter-spacing: 0.2em; color: #0B0B0C; font-weight: 700">01 PHOTO</p>
 <h3 style="margin: 6px 0 8px; font-size: 20px">공간 사진</h3>
@@ -628,7 +629,6 @@ header .tab:focus-visible,header a:focus-visible,header button:focus-visible{out
 </div>
 </article>
 <article class="reveal" style="flex: 1 1 260px; background: #FFFFFF; border-radius: 0; overflow: hidden">
-<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; background: #DADDE1; color: #63676D; display: flex; align-items: center; justify-content: center; font-size: 13px">360° 투어 화면 예시</div>
 <div style="padding: 24px">
 <p style="margin: 0; font-family: Inter, sans-serif; font-size: 12px; letter-spacing: 0.2em; color: #0B0B0C; font-weight: 700">02 360° TOUR</p>
 <h3 style="margin: 6px 0 8px; font-size: 20px">360° 가상 투어</h3>
@@ -636,7 +636,6 @@ header .tab:focus-visible,header a:focus-visible,header button:focus-visible{out
 </div>
 </article>
 <article class="reveal" style="flex: 1 1 260px; background: #FFFFFF; border-radius: 0; overflow: hidden">
-<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; background: #DADDE1; color: #63676D; display: flex; align-items: center; justify-content: center; font-size: 13px">숏폼 썸네일 예시</div>
 <div style="padding: 24px">
 <p style="margin: 0; font-family: Inter, sans-serif; font-size: 12px; letter-spacing: 0.2em; color: #0B0B0C; font-weight: 700">03 SHORT-FORM</p>
 <h3 style="margin: 6px 0 8px; font-size: 20px">숏폼 영상</h3>
