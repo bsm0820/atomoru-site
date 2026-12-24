@@ -774,7 +774,7 @@ function runHome(){ const on=atHome&&!dim&&!document.hidden;
   else if(merc){ if(!on) merc.pause(); else if(calm) merc.draw(4); else merc.play(); } }
 document.addEventListener('visibilitychange',runHome);
 // 필름 그레인 (휴대폰, 그리고 기존 영상이 나올 때): 브라우저 그래픽 성능과 상관없이 보이도록 입자 그림을 한 겹 얹는다. GRAIN을 올리면 진해진다
-const GRAIN=.15, TOUCH=navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches;
+const GRAIN=.065, TOUCH=navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches;
 const filmOn=()=>useVideo||TOUCH||Math.min(innerWidth,innerHeight)<600;
 function film(){ const el=document.getElementById("grain"), on=filmOn(); el.classList.toggle('on',on); if(!on||el.style.backgroundImage) return;
   const n=400,c=document.createElement('canvas'); c.width=c.height=n; const x=c.getContext('2d'),d=x.createImageData(n,n);
