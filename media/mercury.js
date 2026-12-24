@@ -6,7 +6,7 @@ const TEX='data:image/webp;base64,UklGRmyWBABXRUJQVlA4TF+WBAAvF0VtABGKkSTHkaTNBM
 const VS=`#version 300 es
 void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}`;
 const COMMON=`#version 300 es
-precision highp float;precision highp sampler2D;
+precision highp float;precision highp int;precision highp sampler2D;
 uniform vec2 R;uniform float T;uniform vec4 L;/* x:화면 반폭당 로고단위, y:로고중심y, z:수평선y, w:띄움 */
 uniform sampler2D S;out vec4 o;
 const vec2 PAD=vec2(7.7259,1.2963);
@@ -88,7 +88,8 @@ float bloom(vec2 u,float r){float lod=log2(r*float(textureSize(B,0).x)*.6),s=tex
   for(int i=0;i<8;i++)s+=textureLod(B,u+K[i]*a,lod).g+textureLod(B,u+K[i].yx*a*.5,lod).g;return s/18.;}
 void main(){vec2 u=gl_FragCoord.xy/R;o=vec4(bg(u),bloom(u,.012),bloom(u,.055),1);}`;
 const FS2=COMMON+`
-uniform sampler2D B;uniform float G;   /* G: 기기 픽셀 배율 */
+uniform sampler2D B;uniform float G;uniform vec2 N;   /* N: 필름 입자 크기(기기 픽셀), 세기 */
+   /* G: 기기 픽셀 배율 */
 uniform sampler2D C;
 float bg(vec2 u){
   float y=(u.y*2.-1.)*R.y/R.x-L.y,k=smoothstep(.16,1.,abs(y+.06)/max(R.y/R.x,.55));
@@ -144,15 +145,15 @@ void main(){
   float y=dot(c,vec3(.3,.59,.11));
   c*=mix(vec3(.965,.995,1.03),vec3(1.015,1.,.962),smoothstep(.04,.62,y));
   c=c*.972+vec3(.013,.0145,.017);                   /* 살짝 뜬 검정 */
-  uint f=uint(floor(T*24.));vec2 gp=gl_FragCoord.xy/max(1.,G*.62);
+  uint f=uint(floor(T*24.));vec2 gp=gl_FragCoord.xy/N.x;
   float g=gn(gp+vec2(f%37u,f%23u)*7.3,f)*.72+gn(gp*.47+31.7,f+911u)*.42;
-  c+=g*1.6*(.052+.075*sqrt(max(y,0.))*(1.-.62*y));
+  c+=g*N.y*(.052+.075*sqrt(max(y,0.))*(1.-.62*y));
   o=vec4(c,1);}`;
 window.Mercury=function(cv,opt){
   opt=opt||{};
   const gl=cv.getContext('webgl2',{alpha:false,antialias:false,depth:false,powerPreference:'high-performance',preserveDrawingBuffer:!!opt.keep});
   if(!gl) return null;
-  const mk=fs=>{const p=gl.createProgram();[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,fs]].forEach(([k,s])=>{const h=gl.createShader(k);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS)&&!gl.isContextLost())throw new Error(gl.getShaderInfoLog(h));gl.attachShader(p,h);});gl.linkProgram(p);const u={};['R','T','L','S','B','G','C'].forEach(n=>u[n]=gl.getUniformLocation(p,n));return {p,u};};
+  const mk=fs=>{const p=gl.createProgram();[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,fs]].forEach(([k,s])=>{const h=gl.createShader(k);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS)&&!gl.isContextLost())throw new Error(gl.getShaderInfoLog(h));gl.attachShader(p,h);});gl.linkProgram(p);const u={};['R','T','L','S','B','G','C','N'].forEach(n=>u[n]=gl.getUniformLocation(p,n));return {p,u};};
   let P1,PM,P2; try{P1=mk(FS1);PM=mk(FSM);P2=mk(FS2);}catch(e){console.warn(e);return null;}
   gl.bindVertexArray(gl.createVertexArray());
   const tx=(f)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,f);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.MIRRORED_REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.MIRRORED_REPEAT);return t;};
@@ -172,7 +173,7 @@ window.Mercury=function(cv,opt){
     if(!ready||lost||!size()) return false;
     const as=Hh/W, tall=as>1, half=(1.+.028*Math.sin(t*.13))*3.715/(tall?.90:Math.min(.76,.55/as*.76/.427*.427+.30)), ly=(tall?as*.06:as*.10)+.006*Math.sin(t*.19+1.);   /* 카메라가 아주 천천히 숨쉰다 */
     const L=[half,ly,as+(tall?1.5:.34),.30];
-    const go=(P,w,h)=>{gl.useProgram(P.p);gl.viewport(0,0,w,h);gl.uniform2f(P.u.R,w,h);gl.uniform1f(P.u.T,t);gl.uniform4f(P.u.L,...L);gl.uniform1f(P.u.G,W/cv.clientWidth);gl.uniform1i(P.u.S,0);gl.uniform1i(P.u.B,1);gl.uniform1i(P.u.C,2);gl.drawArrays(gl.TRIANGLES,0,3);};
+    const go=(P,w,h)=>{gl.useProgram(P.p);gl.viewport(0,0,w,h);gl.uniform2f(P.u.R,w,h);gl.uniform1f(P.u.T,t);gl.uniform4f(P.u.L,...L);const g=W/cv.clientWidth,ph=Math.min(cv.clientWidth,cv.clientHeight)<600;gl.uniform1f(P.u.G,g);gl.uniform2f(P.u.N,Math.max(1,g*(ph?.95:.62)),ph?2:1.6);gl.uniform1i(P.u.S,0);gl.uniform1i(P.u.B,1);gl.uniform1i(P.u.C,2);gl.drawArrays(gl.TRIANGLES,0,3);};
     const on=(u,x)=>{gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,x);};
     on(2,null);on(1,null);on(0,st);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);go(P1,bw,bh);
     on(1,bt);gl.generateMipmap(gl.TEXTURE_2D);gl.bindFramebuffer(gl.FRAMEBUFFER,fm);go(PM,mw,mh);
