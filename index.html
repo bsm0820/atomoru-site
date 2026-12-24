@@ -38,6 +38,9 @@ header .tab:focus-visible,header a:focus-visible,header button:focus-visible{out
 .lb-img{display:block;max-width:100%;max-height:calc(100vh - 140px);margin:0 auto;object-fit:contain}
 .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:64px;border:0;background:transparent;color:#FFFFFF;font-size:40px;cursor:pointer}
 .lb-prev{left:8px}.lb-next{right:8px}
+.reel{display:flex;flex-direction:column;gap:8px}
+.reel iframe{display:block;width:100%;height:520px;border:0;background:#FFFFFF;overflow:hidden}
+.reel a{align-self:flex-start;text-decoration:none;border-bottom:1px solid #0B0B0C;color:#0B0B0C;font-weight:700;font-size:14px;padding:4px 0}
 .lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:56px 16px 24px;opacity:0;transition:opacity .25s}
 .lb.on{opacity:1}
 .lb-box{width:min(1280px,100%,calc((100vh - 120px)*16/9));}
@@ -279,7 +282,7 @@ header .tab:focus-visible,header a:focus-visible,header button:focus-visible{out
 <div data-tab="film" hidden>
 
 <section id="film-works" style="max-width: 1200px; margin: 0 auto; padding: 40px 24px 40px; box-sizing: border-box">
-<nav aria-label="카테고리" class="reveal" style="display: flex; flex-wrap: wrap; gap: 8px"><a href="#fm-drama" style="text-decoration: none; border: 1px solid #0B0B0C; color: #0B0B0C; padding: 8px 16px; font-size: 14px; font-weight: 500">웹드라마</a><a href="#fm-brand" style="text-decoration: none; border: 1px solid #0B0B0C; color: #0B0B0C; padding: 8px 16px; font-size: 14px; font-weight: 500">기업영상</a><a href="#fm-public" style="text-decoration: none; border: 1px solid #0B0B0C; color: #0B0B0C; padding: 8px 16px; font-size: 14px; font-weight: 500">공공기관</a><a href="#fm-youtube" style="text-decoration: none; border: 1px solid #0B0B0C; color: #0B0B0C; padding: 8px 16px; font-size: 14px; font-weight: 500">유튜브·뮤지션</a></nav>
+<nav aria-label="카테고리" class="reveal" style="display: flex; flex-wrap: wrap; gap: 8px"><a href="#fm-drama" style="text-decoration: none; border: 1px solid #0B0B0C; color: #0B0B0C; padding: 8px 16px; font-size: 14px; font-weight: 500">웹드라마</a><a href="#fm-brand" style="text-decoration: none; border: 1px solid #0B0B0C; color: #0B0B0C; padding: 8px 16px; font-size: 14px; font-weight: 500">기업영상</a><a href="#fm-public" style="text-decoration: none; border: 1px solid #0B0B0C; color: #0B0B0C; padding: 8px 16px; font-size: 14px; font-weight: 500">공공기관</a><a href="#fm-youtube" style="text-decoration: none; border: 1px solid #0B0B0C; color: #0B0B0C; padding: 8px 16px; font-size: 14px; font-weight: 500">유튜브·뮤지션</a><a href="#fm-shorts" style="text-decoration: none; border: 1px solid #0B0B0C; color: #0B0B0C; padding: 8px 16px; font-size: 14px; font-weight: 500">숏폼</a></nav>
 <div id="fm-drama" style="padding-top: 56px">
 <div class="reveal" style="border-top: 2px solid #0B0B0C; padding-top: 16px; margin-bottom: 24px"><h3 style="margin: 0; font-size: 22px; letter-spacing: -0.02em">웹드라마</h3></div>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 32px 20px">
@@ -474,22 +477,33 @@ header .tab:focus-visible,header a:focus-visible,header button:focus-visible{out
 <div style="display: flex; flex-wrap: wrap; gap: 16px"><a href="https://www.youtube.com/watch?v=qXdfT9RQI8A" target="_blank" rel="noopener" style="align-self: flex-start; margin-top: 4px; text-decoration: none; border-bottom: 1px solid #0B0B0C; color: #0B0B0C; font-weight: 700; font-size: 14px; padding: 4px 0">유튜브에서 보기 ↗</a><a href="https://www.youtube.com/@MusicTravelKorea" target="_blank" rel="noopener" style="align-self: flex-start; margin-top: 4px; text-decoration: none; border-bottom: 1px solid #0B0B0C; color: #0B0B0C; font-weight: 700; font-size: 14px; padding: 4px 0">시리즈 채널 보기 ↗</a></div>
 
 </article>
-<article class="reveal" style="display: flex; flex-direction: column; gap: 10px">
-<div data-picture-slot style="width: 100%; aspect-ratio: 16 / 9; background: #DADDE1; color: #63676D; display: flex; align-items: center; justify-content: center; font-size: 13px; text-align: center">뮤지션 정인 스틸</div>
-<h4 style="margin: 6px 0 0; font-size: 18px; letter-spacing: -0.02em">뮤지션 정인</h4>
-<ul style="margin: 0; padding-left: 18px; color: #55585E; font-size: 15px; line-height: 1.6">
-<li>콘서트 홍보 ‘경비행기 라이브’ 기획·촬영 (2025)</li>
-</ul>
-
-</article>
-<article class="reveal" style="display: flex; flex-direction: column; gap: 10px">
-<div data-picture-slot style="width: 100%; aspect-ratio: 16 / 9; background: #DADDE1; color: #63676D; display: flex; align-items: center; justify-content: center; font-size: 13px; text-align: center">뮤지션 정인 스틸</div>
-<h4 style="margin: 6px 0 0; font-size: 18px; letter-spacing: -0.02em">뮤지션 정인</h4>
-<ul style="margin: 0; padding-left: 18px; color: #55585E; font-size: 15px; line-height: 1.6">
-<li>콘서트 홍보 ‘카페 깜짝 콘서트’ 촬영 (2026)</li>
-</ul>
-
-</article>
+</div>
+</div>
+<div id="fm-shorts" style="padding-top: 56px">
+<div class="reveal" style="border-top: 2px solid #0B0B0C; padding-top: 16px; margin-bottom: 24px"><h3 style="margin: 0; font-size: 22px; letter-spacing: -0.02em">숏폼</h3></div>
+<div class="reveal" style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin: 8px 0 16px">
+<h4 style="margin: 0; font-size: 18px; letter-spacing: -0.02em">뮤지션 정인</h4>
+<p style="margin: 0; color: #55585E; font-size: 15px">단독 콘서트 ‘목소리의 시간’ 홍보 릴스 (2026)</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-bottom: 40px">
+<div class="reel reveal"><iframe src="https://www.instagram.com/reel/DYjnsb4vO-A/embed/" title="정인 릴스 1" loading="lazy" scrolling="no" allowtransparency="true" allow="encrypted-media; autoplay; clipboard-write; picture-in-picture; web-share"></iframe><a href="https://www.instagram.com/reel/DYjnsb4vO-A/" target="_blank" rel="noopener">인스타그램에서 보기 ↗</a></div>
+<div class="reel reveal"><iframe src="https://www.instagram.com/reel/DZHt7dKvjjv/embed/" title="정인 릴스 2" loading="lazy" scrolling="no" allowtransparency="true" allow="encrypted-media; autoplay; clipboard-write; picture-in-picture; web-share"></iframe><a href="https://www.instagram.com/reel/DZHt7dKvjjv/" target="_blank" rel="noopener">인스타그램에서 보기 ↗</a></div>
+<div class="reel reveal"><iframe src="https://www.instagram.com/reel/DYowyfhvm3F/embed/" title="정인 릴스 3" loading="lazy" scrolling="no" allowtransparency="true" allow="encrypted-media; autoplay; clipboard-write; picture-in-picture; web-share"></iframe><a href="https://www.instagram.com/reel/DYowyfhvm3F/" target="_blank" rel="noopener">인스타그램에서 보기 ↗</a></div>
+<div class="reel reveal"><iframe src="https://www.instagram.com/reel/DYv48UePbVw/embed/" title="정인 릴스 4" loading="lazy" scrolling="no" allowtransparency="true" allow="encrypted-media; autoplay; clipboard-write; picture-in-picture; web-share"></iframe><a href="https://www.instagram.com/reel/DYv48UePbVw/" target="_blank" rel="noopener">인스타그램에서 보기 ↗</a></div>
+</div>
+<div class="reveal" style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin: 8px 0 16px">
+<h4 style="margin: 0; font-size: 18px; letter-spacing: -0.02em">ATOMORU</h4>
+<p style="margin: 0; color: #55585E; font-size: 15px">인스타그램 릴스 (2026)</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-bottom: 40px">
+<div class="reel reveal"><iframe src="https://www.instagram.com/reel/Ddx98ZvSstb/embed/" title="ATOMORU 릴스 1" loading="lazy" scrolling="no" allowtransparency="true" allow="encrypted-media; autoplay; clipboard-write; picture-in-picture; web-share"></iframe><a href="https://www.instagram.com/reel/Ddx98ZvSstb/" target="_blank" rel="noopener">인스타그램에서 보기 ↗</a></div>
+<div class="reel reveal"><iframe src="https://www.instagram.com/reel/DXiZVRAEo7N/embed/" title="ATOMORU 릴스 2" loading="lazy" scrolling="no" allowtransparency="true" allow="encrypted-media; autoplay; clipboard-write; picture-in-picture; web-share"></iframe><a href="https://www.instagram.com/reel/DXiZVRAEo7N/" target="_blank" rel="noopener">인스타그램에서 보기 ↗</a></div>
+<div class="reel reveal"><iframe src="https://www.instagram.com/reel/DXWEcpdkmDC/embed/" title="ATOMORU 릴스 3" loading="lazy" scrolling="no" allowtransparency="true" allow="encrypted-media; autoplay; clipboard-write; picture-in-picture; web-share"></iframe><a href="https://www.instagram.com/reel/DXWEcpdkmDC/" target="_blank" rel="noopener">인스타그램에서 보기 ↗</a></div>
+<div class="reel reveal"><iframe src="https://www.instagram.com/reel/DXGlYdbkjP0/embed/" title="ATOMORU 릴스 4" loading="lazy" scrolling="no" allowtransparency="true" allow="encrypted-media; autoplay; clipboard-write; picture-in-picture; web-share"></iframe><a href="https://www.instagram.com/reel/DXGlYdbkjP0/" target="_blank" rel="noopener">인스타그램에서 보기 ↗</a></div>
+<div class="reel reveal"><iframe src="https://www.instagram.com/reel/DXDz3lIEuDH/embed/" title="ATOMORU 릴스 5" loading="lazy" scrolling="no" allowtransparency="true" allow="encrypted-media; autoplay; clipboard-write; picture-in-picture; web-share"></iframe><a href="https://www.instagram.com/reel/DXDz3lIEuDH/" target="_blank" rel="noopener">인스타그램에서 보기 ↗</a></div>
+<div class="reel reveal"><iframe src="https://www.instagram.com/reel/DW8LvmNkrNp/embed/" title="ATOMORU 릴스 6" loading="lazy" scrolling="no" allowtransparency="true" allow="encrypted-media; autoplay; clipboard-write; picture-in-picture; web-share"></iframe><a href="https://www.instagram.com/reel/DW8LvmNkrNp/" target="_blank" rel="noopener">인스타그램에서 보기 ↗</a></div>
+<div class="reel reveal"><iframe src="https://www.instagram.com/reel/DW6aV0vEnFn/embed/" title="ATOMORU 릴스 7" loading="lazy" scrolling="no" allowtransparency="true" allow="encrypted-media; autoplay; clipboard-write; picture-in-picture; web-share"></iframe><a href="https://www.instagram.com/reel/DW6aV0vEnFn/" target="_blank" rel="noopener">인스타그램에서 보기 ↗</a></div>
+<div class="reel reveal"><iframe src="https://www.instagram.com/reel/DW1HNgqkrDx/embed/" title="ATOMORU 릴스 8" loading="lazy" scrolling="no" allowtransparency="true" allow="encrypted-media; autoplay; clipboard-write; picture-in-picture; web-share"></iframe><a href="https://www.instagram.com/reel/DW1HNgqkrDx/" target="_blank" rel="noopener">인스타그램에서 보기 ↗</a></div>
 </div>
 </div>
 </section>
