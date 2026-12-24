@@ -43,7 +43,9 @@ header .tab:focus-visible,header a:focus-visible,header button:focus-visible{out
 .stage-v{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:var(--v)}
 .home-video{display:block;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none;opacity:0;transition:opacity 2s ease}
 @media(max-aspect-ratio:8/5){.home-video{height:auto;aspect-ratio:16/9;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 16%,#000 84%,transparent)}}
-.stage.v-on .home-video{opacity:1}
+.stage.v-on .home-video,.stage.v-on .mercury{opacity:1}
+.home-video[hidden],.mercury[hidden]{display:none}
+.mercury{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 2.2s ease;pointer-events:none}
 .stage-v::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(to top,rgba(0,0,0,.8),transparent);opacity:0;transition:opacity 1.4s ease}.stage.m-on .stage-v::after{opacity:1}
 .stage-m{position:absolute;inset:0;display:flex;gap:2px}
 .stage .panel{flex:1 1 0!important;min-width:0;min-height:0!important;height:100%;background:transparent!important;animation:none;overflow:visible!important}
@@ -84,7 +86,7 @@ header .tab:focus-visible,header a:focus-visible,header button:focus-visible{out
 .stage .panel p:nth-child(4){flex:1 0 100%;font-size:14px!important}
 }
 @media(orientation:portrait) and (min-width:600px){.stage .panel[data-go=photo]>.pbg{object-position:center 18%}}
-@media(prefers-reduced-motion:reduce){.home-video,.hint{transition:none}.stage .panel>.pbg,.hint i::after{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.home-video,.mercury,.hint{transition:none}.stage .panel>.pbg,.hint i::after{animation:none!important}}
 .reel{display:flex;flex-direction:column;gap:8px}
 .reel iframe{display:block;width:100%;height:520px;border:0;background:#FFFFFF;overflow:hidden}
 .reel a{align-self:flex-start;text-decoration:none;border-bottom:1px solid #0B0B0C;color:#0B0B0C;font-weight:700;font-size:14px;padding:4px 0}
@@ -122,7 +124,7 @@ header .tab:focus-visible,header a:focus-visible,header button:focus-visible{out
 <div data-tab="home" hidden>
 <section style="background: #000000">
 <div id="stage" class="stage"><div class="stage-in">
-<div class="stage-v"><video id="homeVideo" class="home-video" src="media/home.mp4" poster="media/home-poster.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="ATOMORU 로고 영상"></video></div>
+<div class="stage-v"><video id="homeVideo" class="home-video" data-src="media/home.mp4" data-poster="media/home-poster.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-label="ATOMORU 로고 영상" hidden></video><canvas id="mercury" class="mercury" role="img" aria-label="수은 위의 투명 유리 ATOMORU 로고"></canvas></div>
 <div class="stage-m">
 <button class="intro d1 panel" type="button" data-go="film" style="flex: 1 1 300px; min-height: 560px; position: relative; overflow: hidden; border: 0; padding: 0; margin: 0; background: #1A1A1A; cursor: pointer; text-align: left; font-family: inherit; display: flex; align-items: flex-end">
 <img class="pbg" src="images/home-film.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover" data-picture-slot>
@@ -744,6 +746,7 @@ header .tab:focus-visible,header a:focus-visible,header button:focus-visible{out
 
 </div>
 
+<script src="media/mercury.js"></script>
 <script>
 {
 const titles={home:'촬영 의뢰하기',photo:'사진 촬영 의뢰하기',film:'영상 제작 의뢰하기',space:'공간 촬영 의뢰하기'};
@@ -758,14 +761,22 @@ const io='IntersectionObserver' in window && !matchMedia('(prefers-reduced-motio
 if(io) document.documentElement.classList.add('rv-on');
 function scan(){ if(!io) return; document.querySelectorAll('.reveal:not(.seen)').forEach(el=>io.observe(el)); }
 function stopVideos(){ if(typeof closeLB==='function') closeLB(); }
+// 첫 화면 배경: 실시간으로 그리는 수은 + 유리 로고. 지원하지 않는 기기에서는 기존 영상(home.mp4)이 대신 나온다
+let atHome=false,dim=false,merc=null,useVideo=false;
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function toVideo(){ if(useVideo) return; useVideo=true; if(merc) merc.pause(); merc=null; document.getElementById('mercury').hidden=true;
+  const v=document.getElementById('homeVideo'); v.hidden=false; v.muted=true; v.poster=v.dataset.poster; v.src=v.dataset.src; v.addEventListener('playing',()=>begin(),{once:true}); runHome(); }
+function runHome(){ const on=atHome&&!dim&&!document.hidden;
+  if(useVideo){ const v=document.getElementById('homeVideo'); if(on&&!calm){ const pr=v.play(); if(pr) pr.catch(()=>{}); } else v.pause(); }
+  else if(merc){ if(!on) merc.pause(); else if(calm) merc.draw(4); else merc.play(); } }
+document.addEventListener('visibilitychange',runHome);
 function show(tab,scroll){
   if(!titles[tab]) tab='home';
   stopVideos();
   document.querySelectorAll('[data-tab]').forEach(d=>d.hidden=d.dataset.tab!==tab);
   document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-pressed',t.dataset.go===tab?'true':'false'));
   document.getElementById('siteHeader').hidden=tab==='home';
-  const hv=document.getElementById('homeVideo'); hv.muted=true;
-  if(tab==='home'){ const pr=hv.play(); if(pr) pr.catch(()=>{}); } else hv.pause();
+  atHome=tab==='home'; runHome();
   document.getElementById('subName').textContent=subs[tab];
   document.getElementById('contactTitle').textContent=titles[tab];
   
@@ -831,13 +842,15 @@ function openPH(g,i,src){
 function showPH(){ const a=PHOTOS[lb._g]; lb._i=(lb._i+a.length)%a.length; lb._im.src=a[lb._i]; }
 function stepPH(d){ if(!lb||!lb._g) return; lb._i+=d; showPH(); }
 const fromHash=()=>{const h=location.hash.slice(1); return titles[h]?h:null;};
-const stage=document.getElementById('stage'),hvid=document.getElementById('homeVideo');
+const stage=document.getElementById('stage');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // 첫 화면: 어두운 화면 → 영상 페이드인 → 2초 뒤 메뉴 등장 → 스크롤하면 메뉴만 선명하게
 let begun=false;
 function begin(){ if(begun) return; begun=true; stage.classList.add('v-on'); setTimeout(()=>stage.classList.add('m-on'),still?0:2000); }
-if(!hvid.paused&&hvid.readyState>2) begin(); else hvid.addEventListener('playing',begin,{once:true});
-setTimeout(begin,1500);
+try{ merc=window.Mercury?Mercury(document.getElementById('mercury'),{start:Math.random()*60,onready:()=>{ if(calm) merc.draw(4); begin(); },onfail:toVideo}):null; }catch(e){ merc=null; }
+if(!merc) toVideo();
+if(calm) addEventListener('resize',runHome);
+setTimeout(begin,2500);
 let tick=false;
 const cards=[...stage.querySelectorAll('.panel')],menu=stage.querySelector('.stage-m');
 // 스크롤하면 영상은 바로 어두워지고, 썸네일과 이름이 함께 필름 → 사진 → 공간 순으로 올라온다
@@ -855,6 +868,7 @@ function onScroll(now){ tick=false; const view=stage.firstElementChild.offsetHei
     const q=Math.min(1,Math.max(0,(p-i*.11)/.78)), ty=tall?lead-i*h*(1-spread):view*(1-q);
     c.style.setProperty('--ih',h+(tall&&i<2?1:0)+'px'); c.style.setProperty('--ty',ty.toFixed(2)+'px'); c.style.setProperty('--e',tall?1:Math.min(1,q*3).toFixed(3));
     c.style.setProperty('--ly',(tall?ty:ty*.3).toFixed(2)+'px'); c.style.setProperty('--lo',tall?1:Math.min(1,Math.max(0,(q-.3)/.4)).toFixed(3)); });
+  if(dim!==p>=.14){ dim=p>=.14; runHome(); }
   if(goal>.01) begin();
   if(cur!==goal) ask(); }
 document.getElementById('hint').addEventListener('click',()=>scrollTo({top:stage.offsetTop+(stage.offsetHeight-stage.firstElementChild.offsetHeight)*.8,behavior:still?'auto':'smooth'}));
