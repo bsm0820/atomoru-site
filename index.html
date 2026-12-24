@@ -45,6 +45,9 @@ header .tab:focus-visible,header a:focus-visible,header button:focus-visible{out
 @media(max-aspect-ratio:8/5){.home-video{height:auto;aspect-ratio:16/9;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 16%,#000 84%,transparent)}}
 .stage.v-on .home-video,.stage.v-on .mercury{opacity:1}
 .home-video[hidden],.mercury[hidden]{display:none}
+.film{display:none;position:absolute;inset:-120px;pointer-events:none;opacity:0;transition:opacity 2.2s ease;background-size:228px 228px;animation:film .5s step-end infinite}
+.film.on{display:block}.stage.v-on .film{opacity:1}.stage.full .film{display:none}
+@keyframes film{0.00%{transform:translate3d(-50px,-33px,0)}8.33%{transform:translate3d(-84px,74px,0)}16.67%{transform:translate3d(-9px,12px,0)}25.00%{transform:translate3d(-71px,-87px,0)}33.33%{transform:translate3d(-93px,-105px,0)}41.67%{transform:translate3d(-8px,30px,0)}50.00%{transform:translate3d(-36px,94px,0)}58.33%{transform:translate3d(85px,-95px,0)}66.67%{transform:translate3d(-54px,23px,0)}75.00%{transform:translate3d(27px,-18px,0)}83.33%{transform:translate3d(-40px,89px,0)}91.67%{transform:translate3d(-66px,101px,0)}}
 .mercury{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 2.2s ease;pointer-events:none}
 .stage-v::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(to top,rgba(0,0,0,.8),transparent);opacity:0;transition:opacity 1.4s ease}.stage.m-on .stage-v::after{opacity:1}
 .stage-m{position:absolute;inset:0;display:flex;gap:2px}
@@ -86,7 +89,7 @@ header .tab:focus-visible,header a:focus-visible,header button:focus-visible{out
 .stage .panel p:nth-child(4){flex:1 0 100%;font-size:14px!important}
 }
 @media(orientation:portrait) and (min-width:600px){.stage .panel[data-go=photo]>.pbg{object-position:center 18%}}
-@media(prefers-reduced-motion:reduce){.home-video,.mercury,.hint{transition:none}.stage .panel>.pbg,.hint i::after{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.home-video,.mercury,.hint{transition:none}.stage .panel>.pbg,.film,.hint i::after{animation:none!important}}
 .reel{display:flex;flex-direction:column;gap:8px}
 .reel iframe{display:block;width:100%;height:520px;border:0;background:#FFFFFF;overflow:hidden}
 .reel a{align-self:flex-start;text-decoration:none;border-bottom:1px solid #0B0B0C;color:#0B0B0C;font-weight:700;font-size:14px;padding:4px 0}
@@ -124,7 +127,7 @@ header .tab:focus-visible,header a:focus-visible,header button:focus-visible{out
 <div data-tab="home" hidden>
 <section style="background: #000000">
 <div id="stage" class="stage"><div class="stage-in">
-<div class="stage-v"><video id="homeVideo" class="home-video" data-src="media/home.mp4" data-poster="media/home-poster.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-label="ATOMORU 로고 영상" hidden></video><canvas id="mercury" class="mercury" role="img" aria-label="수은 위의 투명 유리 ATOMORU 로고"></canvas></div>
+<div class="stage-v"><video id="homeVideo" class="home-video" data-src="media/home.mp4" data-poster="media/home-poster.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-label="ATOMORU 로고 영상" hidden></video><canvas id="mercury" class="mercury" role="img" aria-label="수은 위의 투명 유리 ATOMORU 로고"></canvas><div id="film" class="film" aria-hidden="true"></div></div>
 <div class="stage-m">
 <button class="intro d1 panel" type="button" data-go="film" style="flex: 1 1 300px; min-height: 560px; position: relative; overflow: hidden; border: 0; padding: 0; margin: 0; background: #1A1A1A; cursor: pointer; text-align: left; font-family: inherit; display: flex; align-items: flex-end">
 <img class="pbg" src="images/home-film.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover" data-picture-slot>
@@ -746,7 +749,7 @@ header .tab:focus-visible,header a:focus-visible,header button:focus-visible{out
 
 </div>
 
-<script src="media/mercury.js"></script>
+<script src="media/mercury.js?v=8"></script>
 <script>
 {
 const titles={home:'촬영 의뢰하기',photo:'사진 촬영 의뢰하기',film:'영상 제작 의뢰하기',space:'공간 촬영 의뢰하기'};
@@ -764,12 +767,22 @@ function stopVideos(){ if(typeof closeLB==='function') closeLB(); }
 // 첫 화면 배경: 실시간으로 그리는 수은 + 유리 로고. 지원하지 않는 기기에서는 기존 영상(home.mp4)이 대신 나온다
 let atHome=false,dim=false,merc=null,useVideo=false;
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function toVideo(){ if(useVideo) return; useVideo=true; if(merc) merc.pause(); merc=null; document.getElementById('mercury').hidden=true;
+function toVideo(){ if(useVideo) return; useVideo=true; film(); if(merc) merc.pause(); merc=null; document.getElementById('mercury').hidden=true;
   const v=document.getElementById('homeVideo'); v.hidden=false; v.muted=true; v.poster=v.dataset.poster; v.src=v.dataset.src; v.addEventListener('playing',()=>begin(),{once:true}); runHome(); }
 function runHome(){ const on=atHome&&!dim&&!document.hidden;
   if(useVideo){ const v=document.getElementById('homeVideo'); if(on&&!calm){ const pr=v.play(); if(pr) pr.catch(()=>{}); } else v.pause(); }
   else if(merc){ if(!on) merc.pause(); else if(calm) merc.draw(4); else merc.play(); } }
 document.addEventListener('visibilitychange',runHome);
+// 필름 그레인 (휴대폰, 그리고 기존 영상이 나올 때): 브라우저 그래픽 성능과 상관없이 보이도록 입자 그림을 한 겹 얹는다. GRAIN을 올리면 진해진다
+const GRAIN=.125;
+function film(){ const el=document.getElementById('film'), on=useVideo||Math.min(innerWidth,innerHeight)<600; el.classList.toggle('on',on); if(!on||el.style.backgroundImage) return;
+  const n=400,c=document.createElement('canvas'); c.width=c.height=n; const x=c.getContext('2d'),d=x.createImageData(n,n);
+  const r=new Float32Array(n*n).map(()=>Math.random()+Math.random()+Math.random()-1.5), at=(i,j)=>r[((j+n)%n)*n+(i+n)%n];
+  for(let j=0;j<n;j++) for(let i=0;i<n;i++){ // 이웃 입자와 섞어 둥글고 고운 필름 입자로 만든다
+    const g=(at(i,j)*7+(at(i-1,j)+at(i+1,j)+at(i,j-1)+at(i,j+1))*2+at(i-1,j-1)+at(i+1,j-1)+at(i-1,j+1)+at(i+1,j+1))/8.2*1.3, k=(j*n+i)*4;
+    d.data[k]=d.data[k+1]=d.data[k+2]=g>0?255:0; d.data[k+3]=Math.min(255,Math.abs(g)*(g>0?1:1.5)*GRAIN*255); }
+  x.putImageData(d,0,0); el.style.backgroundImage='url('+c.toDataURL()+')'; }
+addEventListener('resize',film);
 function show(tab,scroll){
   if(!titles[tab]) tab='home';
   stopVideos();
@@ -849,6 +862,7 @@ let begun=false;
 function begin(){ if(begun) return; begun=true; stage.classList.add('v-on'); setTimeout(()=>stage.classList.add('m-on'),still?0:2000); }
 try{ merc=window.Mercury?Mercury(document.getElementById('mercury'),{start:Math.random()*60,onready:()=>{ if(calm) merc.draw(4); begin(); },onfail:toVideo}):null; }catch(e){ merc=null; }
 if(!merc) toVideo();
+film();
 if(calm) addEventListener('resize',runHome);
 setTimeout(begin,2500);
 let tick=false;

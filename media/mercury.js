@@ -173,7 +173,7 @@ window.Mercury=function(cv,opt){
     if(!ready||lost||!size()) return false;
     const as=Hh/W, tall=as>1, half=(1.+.028*Math.sin(t*.13))*3.715/(tall?.90:Math.min(.76,.55/as*.76/.427*.427+.30)), ly=(tall?as*.06:as*.10)+.006*Math.sin(t*.19+1.);   /* 카메라가 아주 천천히 숨쉰다 */
     const L=[half,ly,as+(tall?1.5:.34),.30];
-    const go=(P,w,h)=>{gl.useProgram(P.p);gl.viewport(0,0,w,h);gl.uniform2f(P.u.R,w,h);gl.uniform1f(P.u.T,t);gl.uniform4f(P.u.L,...L);const g=W/cv.clientWidth,ph=Math.min(cv.clientWidth,cv.clientHeight)<600;gl.uniform1f(P.u.G,g);gl.uniform2f(P.u.N,Math.max(1,g*(ph?.95:.62)),ph?2:1.6);gl.uniform1i(P.u.S,0);gl.uniform1i(P.u.B,1);gl.uniform1i(P.u.C,2);gl.drawArrays(gl.TRIANGLES,0,3);};
+    const go=(P,w,h)=>{gl.useProgram(P.p);gl.viewport(0,0,w,h);gl.uniform2f(P.u.R,w,h);gl.uniform1f(P.u.T,t);gl.uniform4f(P.u.L,...L);const g=W/cv.clientWidth,ph=Math.min(cv.clientWidth,cv.clientHeight)<600;gl.uniform1f(P.u.G,g);gl.uniform2f(P.u.N,Math.max(1,g*(ph?.95:.62)),ph?0.:1.6);   /* 휴대폰 입자는 페이지의 .film 겹이 맡는다 */gl.uniform1i(P.u.S,0);gl.uniform1i(P.u.B,1);gl.uniform1i(P.u.C,2);gl.drawArrays(gl.TRIANGLES,0,3);};
     const on=(u,x)=>{gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,x);};
     on(2,null);on(1,null);on(0,st);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);go(P1,bw,bh);
     on(1,bt);gl.generateMipmap(gl.TEXTURE_2D);gl.bindFramebuffer(gl.FRAMEBUFFER,fm);go(PM,mw,mh);
