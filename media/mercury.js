@@ -126,14 +126,14 @@ void main(){
       /* 유리 두께가 만드는 바깥/안쪽 빛줄 */
       float dir=dot(normalize(gd+1e-5),normalize(vec2(-.45,.9)));
       float flow=.62+.38*sin(l.x*1.4-l.y*2.+T*.6);
-      float o1=smoothstep(0.,.008,d)*(1.-smoothstep(.012,.026,d));
+      float w=max(.0085,px*max(1.25,G*.62)),o1=smoothstep(0.,w*.4,d)*(1.-smoothstep(w*.6,w*1.4,d));   /* 흰 테두리 두께 */
       float o2=smoothstep(.050,.062,d)*(1.-smoothstep(.064,.084,d));
       gl+=o1*(.86+.45*abs(dir))*mix(.8,1.,flow);
       gl+=o2*(.24+.80*smoothstep(-.1,1.,-dir))*flow;
       gl+=pow(max(dir,0.),6.)*smoothstep(.02,.04,d)*(1.-smoothstep(.045,.07,d))*.55*flow;
       c=mix(c,gl,cov);
     }
-    c+=.12*exp(-abs(d)*34.)*smoothstep(-.15,-.09,d);
+    c+=.09*exp(-abs(d)*34.)*smoothstep(-.15,-.09,d);
   }
   /* 필름 룩: 빛번짐 → 비네팅 → 필름 커브 → 색 → 입자 */
   vec3 bl=texture(C,u).rgb;float b1=bl.g,b2=bl.b;
@@ -146,7 +146,7 @@ void main(){
   c=c*.972+vec3(.013,.0145,.017);                   /* 살짝 뜬 검정 */
   uint f=uint(floor(T*24.));vec2 gp=gl_FragCoord.xy/max(1.,G*.62);
   float g=gn(gp+vec2(f%37u,f%23u)*7.3,f)*.72+gn(gp*.47+31.7,f+911u)*.42;
-  c+=g*(.052+.075*sqrt(max(y,0.))*(1.-.62*y));
+  c+=g*1.6*(.052+.075*sqrt(max(y,0.))*(1.-.62*y));
   o=vec4(c,1);}`;
 window.Mercury=function(cv,opt){
   opt=opt||{};
