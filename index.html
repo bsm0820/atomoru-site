@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 카카오톡 안에서 열리면 휴대폰의 기본 브라우저로 넘긴다. 창마다 한 번만, 실패하면 그대로 카톡 안에서 보인다 */
+(function(){var u=navigator.userAgent;if(!/KAKAOTALK/i.test(u)||/scrap/i.test(u)||!/Android|iPhone|iPad|iPod/i.test(u))return;
+try{if(sessionStorage.getItem('out'))return;sessionStorage.setItem('out','1');}catch(e){}
+function go(){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go,150);});else go();})();</script>
 <title>ATOMORU — 영상 · 사진 · 공간</title>
 <meta name="description" content="ATOMORU(아토모루) — 촬영감독 백승민의 영상·사진·공간 콘텐츠 스튜디오. 인물·비즈니스 프로필, 웹드라마·기업·공공기관 영상, 유튜브·뮤지션 콘텐츠, 펜션·카페 공간 촬영과 360° 가상 투어.">
 <meta property="og:title" content="ATOMORU — 영상 · 사진 · 공간">
