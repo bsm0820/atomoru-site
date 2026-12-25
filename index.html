@@ -52,6 +52,7 @@ header .tab:focus-visible,header a:focus-visible,header button:focus-visible{out
 @media(prefers-reduced-motion:reduce){.cbar,.cbar.on{transition:none}}
 .wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:700px){.wgrid{grid-template-columns:1fr 1fr;gap:8px}.wgrid .ph:first-child{grid-column:1/-1}}
 .svc{display:block;width:100%;aspect-ratio:21/9;object-fit:cover;object-position:center 92%;margin-bottom:24px}@media(max-width:700px){.svc{aspect-ratio:3/2}}
+@media(max-width:599px){#photo-works div:has(>.ph){grid-template-columns:1fr 1fr!important;gap:6px!important}#photo-works,#space-works{padding-left:12px!important;padding-right:12px!important}.wgrid{gap:6px!important}.cbar{padding-left:12px!important;padding-right:12px!important}}
 .ph{display:block;width:100%;border:0;padding:0;margin:0;background:#DADDE1;cursor:zoom-in;overflow:hidden}
 .ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .ph:hover img{transform:scale(1.03)}
