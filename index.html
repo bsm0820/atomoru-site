@@ -43,6 +43,7 @@ header .tab:focus-visible,header a:focus-visible,header button:focus-visible{out
 .yt-play{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;background:#000;border-radius:12px;opacity:.85;transition:opacity .2s,transform .2s}
 .yt-play::after{content:"";position:absolute;left:27px;top:14px;border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #FFFFFF}
 .yt:hover .yt-play{opacity:1;transform:scale(1.06)}
+.enter{position:fixed;inset:0;z-index:60;width:100%;height:100%;display:block;touch-action:none;cursor:pointer}
 .cbar{position:fixed;left:0;right:0;top:0;z-index:4;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:8px max(24px,calc((100vw - 1200px)/2 + 24px));background:#F2F3F5;border-bottom:1px solid #C9CDD2;transform:translateY(-110%);visibility:hidden;transition:transform .32s cubic-bezier(.2,.7,.2,1),visibility 0s .32s}
 .cbar.on{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.2,.7,.2,1),visibility 0s}
 .cbar::-webkit-scrollbar{display:none}
@@ -714,6 +715,7 @@ header .tab:focus-visible,header a:focus-visible,header button:focus-visible{out
 </div>
 
 <nav id="cbar" class="cbar" aria-label="카테고리 바로가기"></nav>
+<script src="media/enter.js?v=1"></script>
 <script src="media/mercury.js?v=9"></script>
 <script>
 {
@@ -767,7 +769,9 @@ document.addEventListener('click',e=>{
   const an=e.target.closest('a[href^="#"]');
   if(an&&!an.dataset.go){ const id=an.getAttribute('href').slice(1); if(!titles[id]){ const el=document.getElementById(id); if(el){ e.preventDefault(); if(el.closest('#photo-works,#film-works')&&an.closest('nav')) jump(el); else el.scrollIntoView({behavior:'smooth',block:'start'}); } return; } }
   const g=e.target.closest('[data-go]');
-  if(g){ e.preventDefault(); const t=g.dataset.go; history.pushState(null,'',t==='home'?location.pathname:'#'+t); show(t,true); return; }
+  if(g){ e.preventDefault(); const t=g.dataset.go; const go=()=>{ history.pushState(null,'',t==='home'?location.pathname:'#'+t); };
+    if(g.classList.contains('panel')&&window.Enter&&!calm){ Enter.play(t,g,()=>{ go(); show(t,false); scrollTo({top:0,behavior:'instant'}); }); return; }   // 홈에서 들어갈 때만 전환 연출
+    go(); show(t,true); return; }
   const y=e.target.closest('.yt');
   if(y){ openLB(y); return; }
   const ph=e.target.closest('.ph');
@@ -849,7 +853,7 @@ function onScroll(now){ tick=false; const view=stage.firstElementChild.offsetHei
     c.style.setProperty('--ih',h+(tall&&i<2?1:0)+'px'); c.style.setProperty('--ty',ty.toFixed(2)+'px'); c.style.setProperty('--e',tall?1:Math.min(1,q*3).toFixed(3));
     c.style.setProperty('--ly',(tall?ty:ty*.3).toFixed(2)+'px'); c.style.setProperty('--lo',tall?1:Math.min(1,Math.max(0,(q-.3)/.4)).toFixed(3)); });
   if(dim!==p>=.14){ dim=p>=.14; runHome(); }
-  if(goal>.01) begin();
+  if(goal>.01){ begin(); if(window.Enter) Enter.preload(); }
   if(cur!==goal) ask(); }
 document.getElementById('hint').addEventListener('click',()=>scrollTo({top:stage.offsetTop+(stage.offsetHeight-stage.firstElementChild.offsetHeight)*.8,behavior:still?'auto':'smooth'}));
 const ask=()=>{ if(!tick){ tick=true; requestAnimationFrame(onScroll); } };
