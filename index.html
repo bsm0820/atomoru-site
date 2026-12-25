@@ -38,6 +38,12 @@ header .tab:focus-visible,header a:focus-visible,header button:focus-visible{out
 .yt-play{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;background:#000;border-radius:12px;opacity:.85;transition:opacity .2s,transform .2s}
 .yt-play::after{content:"";position:absolute;left:27px;top:14px;border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #FFFFFF}
 .yt:hover .yt-play{opacity:1;transform:scale(1.06)}
+.cbar{position:fixed;left:0;right:0;top:0;z-index:4;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:8px max(24px,calc((100vw - 1200px)/2 + 24px));background:#F2F3F5;border-bottom:1px solid #C9CDD2;transform:translateY(-110%);visibility:hidden;transition:transform .32s cubic-bezier(.2,.7,.2,1),visibility 0s .32s}
+.cbar.on{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.cbar::-webkit-scrollbar{display:none}
+.cbar a{flex:none;display:flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid #0B0B0C;color:#0B0B0C;font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap}
+.cbar a[aria-current]{background:#0B0B0C;color:#FFFFFF}
+@media(prefers-reduced-motion:reduce){.cbar,.cbar.on{transition:none}}
 .svc{display:block;width:100%;aspect-ratio:21/9;object-fit:cover;object-position:center 92%;margin-bottom:24px}@media(max-width:700px){.svc{aspect-ratio:3/2}}
 .ph{display:block;width:100%;border:0;padding:0;margin:0;background:#DADDE1;cursor:zoom-in;overflow:hidden}
 .ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
@@ -702,6 +708,7 @@ header .tab:focus-visible,header a:focus-visible,header button:focus-visible{out
 
 </div>
 
+<nav id="cbar" class="cbar" aria-label="카테고리 바로가기"></nav>
 <script src="media/mercury.js?v=9"></script>
 <script>
 {
@@ -753,7 +760,7 @@ function show(tab,scroll){
 }
 document.addEventListener('click',e=>{
   const an=e.target.closest('a[href^="#"]');
-  if(an&&!an.dataset.go){ const id=an.getAttribute('href').slice(1); if(!titles[id]){ const el=document.getElementById(id); if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth',block:'start'}); } return; } }
+  if(an&&!an.dataset.go){ const id=an.getAttribute('href').slice(1); if(!titles[id]){ const el=document.getElementById(id); if(el){ e.preventDefault(); if(el.closest('#photo-works,#film-works')&&an.closest('nav')) jump(el); else el.scrollIntoView({behavior:'smooth',block:'start'}); } return; } }
   const g=e.target.closest('[data-go]');
   if(g){ e.preventDefault(); const t=g.dataset.go; history.pushState(null,'',t==='home'?location.pathname:'#'+t); show(t,true); return; }
   const y=e.target.closest('.yt');
@@ -843,6 +850,25 @@ document.getElementById('hint').addEventListener('click',()=>scrollTo({top:stage
 const ask=()=>{ if(!tick){ tick=true; requestAnimationFrame(onScroll); } };
 addEventListener('scroll',ask,{passive:true}); addEventListener('resize',ask); if('ResizeObserver' in window) new ResizeObserver(ask).observe(stage.firstElementChild);
 addEventListener('popstate',()=>{const h=location.hash.slice(1); if(!h||titles[h]) show(h||'home',false);});
+// 사진·영상 목차: 내리면 숨고, 올리면 상단 메뉴 아래에 다시 나온다
+const cbar=document.getElementById('cbar'); let cSec=null,cY=scrollY,cHold=0,cTimer=0;
+function cOpen(on){ cbar.classList.toggle('on',on); }
+function cSync(){ const sec=['photo-works','film-works'].map(i=>document.getElementById(i)).find(x=>x&&x.offsetWidth)||null;
+  if(sec!==cSec){ cSec=sec; cOpen(false); cY=scrollY; cbar.replaceChildren(...(sec?[...sec.querySelector('nav').children].map(a=>{ const c=a.cloneNode(true); c.removeAttribute('style'); return c; }):[])); cbar.scrollLeft=0; }
+  return sec; }
+function cScroll(){ const sec=cSync(), y=Math.max(0,scrollY); if(!sec){ return; }
+  const hh=document.getElementById('siteHeader').offsetHeight; cbar.style.top=hh+'px';
+  if(sec.querySelector('nav').getBoundingClientRect().bottom>hh-4){ cOpen(false); cY=y; }  // 원래 목차가 보이면 숨긴다
+  else if(cHold){ cY=y; }
+  else if(y>cY+6){ cOpen(false); cY=y; }
+  else if(y<cY-6){ cOpen(true); cY=y; }
+  let now=null; sec.querySelectorAll('nav a').forEach(a=>{ const t=document.getElementById(a.hash.slice(1)); if(t&&t.getBoundingClientRect().top<hh+90) now=a.hash; });
+  cbar.querySelectorAll('a').forEach(a=>{ const is=a.hash===now; if(is===a.hasAttribute('aria-current')) return;
+    if(is){ a.setAttribute('aria-current','true'); cbar.scrollTo({left:a.offsetLeft-(cbar.clientWidth-a.offsetWidth)/2,behavior:still?'auto':'smooth'}); } else a.removeAttribute('aria-current'); }); }
+function jump(el){ cSync(); const hh=document.getElementById('siteHeader').offsetHeight; cbar.style.top=hh+'px'; cHold=1; cOpen(true);
+  scrollTo({top:el.getBoundingClientRect().top+scrollY-hh-cbar.offsetHeight+30,behavior:still?'auto':'smooth'});
+  const done=()=>{ clearTimeout(cTimer); cHold=0; cY=scrollY; cScroll(); }; clearTimeout(cTimer); cTimer=setTimeout(done,1500); addEventListener('scrollend',done,{once:true}); }
+addEventListener('scroll',cScroll,{passive:true}); addEventListener('resize',cScroll);
 addEventListener('hashchange',()=>{const t=fromHash(); if(t) show(t,true);});
 show(fromHash()||'home',false);
 
