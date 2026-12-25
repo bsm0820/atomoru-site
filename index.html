@@ -50,6 +50,7 @@ header .tab:focus-visible,header a:focus-visible,header button:focus-visible{out
 .cbar a{flex:none;display:flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid #0B0B0C;color:#0B0B0C;font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap}
 .cbar a[aria-current]{background:#0B0B0C;color:#FFFFFF}
 @media(prefers-reduced-motion:reduce){.cbar,.cbar.on{transition:none}}
+.wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:700px){.wgrid{grid-template-columns:1fr 1fr;gap:8px}.wgrid .ph:first-child{grid-column:1/-1}}
 .svc{display:block;width:100%;aspect-ratio:21/9;object-fit:cover;object-position:center 92%;margin-bottom:24px}@media(max-width:700px){.svc{aspect-ratio:3/2}}
 .ph{display:block;width:100%;border:0;padding:0;margin:0;background:#DADDE1;cursor:zoom-in;overflow:hidden}
 .ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
@@ -190,7 +191,7 @@ header .tab:focus-visible,header a:focus-visible,header button:focus-visible{out
 <div data-tab="photo" hidden>
 
 <section id="photo-works" style="max-width: 1200px; margin: 0 auto; padding: 40px 24px 40px; box-sizing: border-box">
-<nav aria-label="카테고리" class="reveal" style="display: flex; flex-wrap: wrap; gap: 8px"><a href="#ph-profile" style="text-decoration: none; border: 1px solid #0B0B0C; color: #0B0B0C; padding: 8px 16px; font-size: 14px; font-weight: 500">프로필 촬영</a><a href="#ph-business" style="text-decoration: none; border: 1px solid #0B0B0C; color: #0B0B0C; padding: 8px 16px; font-size: 14px; font-weight: 500">비즈니스 프로필</a><a href="#ph-still" style="text-decoration: none; border: 1px solid #0B0B0C; color: #0B0B0C; padding: 8px 16px; font-size: 14px; font-weight: 500">스틸 촬영</a><a href="#ph-sports" style="text-decoration: none; border: 1px solid #0B0B0C; color: #0B0B0C; padding: 8px 16px; font-size: 14px; font-weight: 500">스포츠</a><a href="#ph-shop" style="text-decoration: none; border: 1px solid #0B0B0C; color: #0B0B0C; padding: 8px 16px; font-size: 14px; font-weight: 500">쇼핑몰</a><a href="#ph-space" style="text-decoration: none; border: 1px solid #0B0B0C; color: #0B0B0C; padding: 8px 16px; font-size: 14px; font-weight: 500">공간 촬영</a><a href="#ph-pet" style="text-decoration: none; border: 1px solid #0B0B0C; color: #0B0B0C; padding: 8px 16px; font-size: 14px; font-weight: 500">반려동물 프로필</a></nav>
+<nav aria-label="카테고리" class="reveal" style="display: flex; flex-wrap: wrap; gap: 8px"><a href="#ph-profile" style="text-decoration: none; border: 1px solid #0B0B0C; color: #0B0B0C; padding: 8px 16px; font-size: 14px; font-weight: 500">프로필 촬영</a><a href="#ph-business" style="text-decoration: none; border: 1px solid #0B0B0C; color: #0B0B0C; padding: 8px 16px; font-size: 14px; font-weight: 500">비즈니스 프로필</a><a href="#ph-still" style="text-decoration: none; border: 1px solid #0B0B0C; color: #0B0B0C; padding: 8px 16px; font-size: 14px; font-weight: 500">스틸 촬영</a><a href="#ph-sports" style="text-decoration: none; border: 1px solid #0B0B0C; color: #0B0B0C; padding: 8px 16px; font-size: 14px; font-weight: 500">스포츠</a><a href="#ph-shop" style="text-decoration: none; border: 1px solid #0B0B0C; color: #0B0B0C; padding: 8px 16px; font-size: 14px; font-weight: 500">쇼핑몰</a><a href="#ph-pet" style="text-decoration: none; border: 1px solid #0B0B0C; color: #0B0B0C; padding: 8px 16px; font-size: 14px; font-weight: 500">반려동물 프로필</a></nav>
 <div id="ph-profile" style="padding-top: 56px">
 <div class="reveal" style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; border-top: 2px solid #0B0B0C; padding-top: 16px; margin-bottom: 20px">
 <h3 style="margin: 0; font-size: 22px; letter-spacing: -0.02em">프로필 촬영</h3>
@@ -301,29 +302,6 @@ header .tab:focus-visible,header a:focus-visible,header button:focus-visible{out
 <button type="button" class="ph reveal" data-group="shop" data-idx="1" aria-label="쇼핑몰 2 크게 보기" style="aspect-ratio: 2 / 3"><img src="images/shop-02.jpg" alt="쇼핑몰 2" width="934" height="1400" loading="lazy" decoding="async"></button>
 <button type="button" class="ph reveal" data-group="shop" data-idx="2" aria-label="쇼핑몰 3 크게 보기" style="aspect-ratio: 2 / 3"><img src="images/shop-03.jpg" alt="쇼핑몰 3" width="934" height="1400" loading="lazy" decoding="async"></button>
 <button type="button" class="ph reveal" data-group="shop" data-idx="3" aria-label="쇼핑몰 4 크게 보기" style="aspect-ratio: 2 / 3"><img src="images/shop-04.jpg" alt="쇼핑몰 4" width="881" height="1321" loading="lazy" decoding="async"></button>
-</div>
-</div>
-<div id="ph-space" style="padding-top: 56px">
-<div class="reveal" style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; border-top: 2px solid #0B0B0C; padding-top: 16px; margin-bottom: 20px">
-<h3 style="margin: 0; font-size: 22px; letter-spacing: -0.02em">공간 촬영</h3>
-<p style="margin: 0; color: #55585E; font-size: 15px">카페·숙소·매장</p>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px">
-<button type="button" class="ph reveal" data-group="space" data-idx="0" aria-label="공간 촬영 1 크게 보기" style="aspect-ratio: 3 / 2"><img src="images/space-01.jpg" alt="공간 촬영 1" width="933" height="1400" loading="lazy" decoding="async"></button>
-<button type="button" class="ph reveal" data-group="space" data-idx="1" aria-label="공간 촬영 2 크게 보기" style="aspect-ratio: 3 / 2"><img src="images/space-02.jpg" alt="공간 촬영 2" width="1317" height="878" loading="lazy" decoding="async"></button>
-<button type="button" class="ph reveal" data-group="space" data-idx="2" aria-label="공간 촬영 3 크게 보기" style="aspect-ratio: 3 / 2"><img src="images/space-03.jpg" alt="공간 촬영 3" width="1400" height="934" loading="lazy" decoding="async"></button>
-<button type="button" class="ph reveal" data-group="space" data-idx="3" aria-label="공간 촬영 4 크게 보기" style="aspect-ratio: 3 / 2"><img src="images/space-04.jpg" alt="공간 촬영 4" width="1400" height="934" loading="lazy" decoding="async"></button>
-<button type="button" class="ph reveal" data-group="space" data-idx="4" aria-label="공간 촬영 5 크게 보기" style="aspect-ratio: 3 / 2"><img src="images/space-05.jpg" alt="공간 촬영 5" width="1329" height="886" loading="lazy" decoding="async"></button>
-<button type="button" class="ph reveal" data-group="space" data-idx="5" aria-label="공간 촬영 6 크게 보기" style="aspect-ratio: 3 / 2"><img src="images/space-06.jpg" alt="공간 촬영 6" width="1323" height="882" loading="lazy" decoding="async"></button>
-<button type="button" class="ph reveal" data-group="space" data-idx="6" aria-label="공간 촬영 7 크게 보기" style="aspect-ratio: 3 / 2"><img src="images/space-07.jpg" alt="공간 촬영 7" width="1400" height="934" loading="lazy" decoding="async"></button>
-<button type="button" class="ph reveal" data-group="space" data-idx="7" aria-label="공간 촬영 8 크게 보기" style="aspect-ratio: 3 / 2"><img src="images/space-08.jpg" alt="공간 촬영 8" width="1400" height="934" loading="lazy" decoding="async"></button>
-<button type="button" class="ph reveal" data-group="space" data-idx="8" aria-label="공간 촬영 9 크게 보기" style="aspect-ratio: 3 / 2"><img src="images/space-09.jpg" alt="공간 촬영 9" width="1383" height="922" loading="lazy" decoding="async"></button>
-<button type="button" class="ph reveal" data-group="space" data-idx="9" aria-label="공간 촬영 10 크게 보기" style="aspect-ratio: 3 / 2"><img src="images/space-10.jpg" alt="공간 촬영 10" width="1400" height="934" loading="lazy" decoding="async"></button>
-<button type="button" class="ph reveal" data-group="space" data-idx="10" aria-label="공간 촬영 11 크게 보기" style="aspect-ratio: 3 / 2"><img src="images/space-11.jpg" alt="공간 촬영 11" width="1366" height="911" loading="lazy" decoding="async"></button>
-<button type="button" class="ph reveal" data-group="space" data-idx="11" aria-label="공간 촬영 12 크게 보기" style="aspect-ratio: 3 / 2"><img src="images/space-12.jpg" alt="공간 촬영 12" width="1400" height="934" loading="lazy" decoding="async"></button>
-<button type="button" class="ph reveal" data-group="space" data-idx="12" aria-label="공간 촬영 13 크게 보기" style="aspect-ratio: 3 / 2"><img src="images/space-13.jpg" alt="공간 촬영 13" width="1179" height="786" loading="lazy" decoding="async"></button>
-<button type="button" class="ph reveal" data-group="space" data-idx="13" aria-label="공간 촬영 14 크게 보기" style="aspect-ratio: 3 / 2"><img src="images/space-14.jpg" alt="공간 촬영 14" width="1400" height="934" loading="lazy" decoding="async"></button>
-<button type="button" class="ph reveal" data-group="space" data-idx="14" aria-label="공간 촬영 15 크게 보기" style="aspect-ratio: 3 / 2"><img src="images/space-15.jpg" alt="공간 촬영 15" width="1400" height="934" loading="lazy" decoding="async"></button>
 </div>
 </div>
 <div id="ph-pet" style="padding-top: 56px">
@@ -594,11 +572,22 @@ header .tab:focus-visible,header a:focus-visible,header button:focus-visible{out
 <p class="reveal" style="margin: 0; font-weight: 700; font-size: 18px">공간 작업 사례</p>
 <a href="#contact" style="font-weight: 500">우리 공간도 상담받기 →</a>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
-<button type="button" class="ph reveal" data-group="space" data-idx="3" aria-label="카페 내부 크게 보기" style="aspect-ratio: 3 / 2; flex: 1 1 460px; width: auto; min-width: 0"><img src="images/space-04.jpg" alt="카페 내부" width="1400" height="934" loading="lazy" decoding="async"></button>
-<button type="button" class="ph reveal" data-group="space" data-idx="7" aria-label="석조 건물 외관 크게 보기" style="aspect-ratio: 3 / 2; flex: 1 1 460px; width: auto; min-width: 0"><img src="images/space-08.jpg" alt="석조 건물 외관" width="1400" height="934" loading="lazy" decoding="async"></button>
-<button type="button" class="ph reveal" data-group="space" data-idx="2" aria-label="자주색 커튼과 원목 테이블 크게 보기" style="aspect-ratio: 3 / 2; flex: 1 1 460px; width: auto; min-width: 0"><img src="images/space-03.jpg" alt="자주색 커튼과 원목 테이블" width="1400" height="934" loading="lazy" decoding="async"></button>
-<button type="button" class="ph reveal" data-group="space" data-idx="9" aria-label="햇살이 드는 실내 크게 보기" style="aspect-ratio: 3 / 2; flex: 1 1 460px; width: auto; min-width: 0"><img src="images/space-10.jpg" alt="햇살이 드는 실내" width="1400" height="934" loading="lazy" decoding="async"></button>
+<div class="wgrid">
+<button type="button" class="ph reveal" data-group="space" data-idx="0" aria-label="공간 촬영 1 크게 보기" style="aspect-ratio: 3 / 2"><img src="images/space-04.jpg" alt="공간 촬영 1" width="1400" height="934" loading="lazy" decoding="async"></button>
+<button type="button" class="ph reveal" data-group="space" data-idx="1" aria-label="공간 촬영 2 크게 보기" style="aspect-ratio: 3 / 2"><img src="images/space-08.jpg" alt="공간 촬영 2" width="1400" height="934" loading="lazy" decoding="async"></button>
+<button type="button" class="ph reveal" data-group="space" data-idx="2" aria-label="공간 촬영 3 크게 보기" style="aspect-ratio: 3 / 2"><img src="images/space-03.jpg" alt="공간 촬영 3" width="1400" height="934" loading="lazy" decoding="async"></button>
+<button type="button" class="ph reveal" data-group="space" data-idx="3" aria-label="공간 촬영 4 크게 보기" style="aspect-ratio: 3 / 2"><img src="images/space-10.jpg" alt="공간 촬영 4" width="1400" height="934" loading="lazy" decoding="async"></button>
+<button type="button" class="ph reveal" data-group="space" data-idx="4" aria-label="공간 촬영 5 크게 보기" style="aspect-ratio: 3 / 2"><img src="images/space-05.jpg" alt="공간 촬영 5" width="1329" height="886" loading="lazy" decoding="async"></button>
+<button type="button" class="ph reveal" data-group="space" data-idx="5" aria-label="공간 촬영 6 크게 보기" style="aspect-ratio: 3 / 2"><img src="images/space-02.jpg" alt="공간 촬영 6" width="1317" height="878" loading="lazy" decoding="async"></button>
+<button type="button" class="ph reveal" data-group="space" data-idx="6" aria-label="공간 촬영 7 크게 보기" style="aspect-ratio: 3 / 2"><img src="images/space-14.jpg" alt="공간 촬영 7" width="1400" height="934" loading="lazy" decoding="async"></button>
+<button type="button" class="ph reveal" data-group="space" data-idx="7" aria-label="공간 촬영 8 크게 보기" style="aspect-ratio: 3 / 2"><img src="images/space-13.jpg" alt="공간 촬영 8" width="1179" height="786" loading="lazy" decoding="async"></button>
+<button type="button" class="ph reveal" data-group="space" data-idx="8" aria-label="공간 촬영 9 크게 보기" style="aspect-ratio: 3 / 2"><img src="images/space-06.jpg" alt="공간 촬영 9" width="1323" height="882" loading="lazy" decoding="async"></button>
+<button type="button" class="ph reveal" data-group="space" data-idx="9" aria-label="공간 촬영 10 크게 보기" style="aspect-ratio: 3 / 2"><img src="images/space-11.jpg" alt="공간 촬영 10" width="1366" height="911" loading="lazy" decoding="async"></button>
+<button type="button" class="ph reveal" data-group="space" data-idx="10" aria-label="공간 촬영 11 크게 보기" style="aspect-ratio: 3 / 2"><img src="images/space-09.jpg" alt="공간 촬영 11" width="1383" height="922" loading="lazy" decoding="async"></button>
+<button type="button" class="ph reveal" data-group="space" data-idx="11" aria-label="공간 촬영 12 크게 보기" style="aspect-ratio: 3 / 2"><img src="images/space-15.jpg" alt="공간 촬영 12" width="1400" height="934" loading="lazy" decoding="async"></button>
+<button type="button" class="ph reveal" data-group="space" data-idx="12" aria-label="공간 촬영 13 크게 보기" style="aspect-ratio: 3 / 2"><img src="images/space-12.jpg" alt="공간 촬영 13" width="1400" height="934" loading="lazy" decoding="async"></button>
+<button type="button" class="ph reveal" data-group="space" data-idx="13" aria-label="공간 촬영 14 크게 보기" style="aspect-ratio: 3 / 2"><img src="images/space-07.jpg" alt="공간 촬영 14" width="1400" height="934" loading="lazy" decoding="async"></button>
+<button type="button" class="ph reveal" data-group="space" data-idx="14" aria-label="공간 촬영 15 크게 보기" style="aspect-ratio: 3 / 2"><img src="images/space-01.jpg" alt="공간 촬영 15" width="933" height="1400" loading="lazy" decoding="async"></button>
 </div>
 </section>
 
